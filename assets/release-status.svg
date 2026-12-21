@@ -11,5 +11,5 @@ text { font-family: Consolas, 'Courier New', monospace; }
 <text x="32" y="44" fill="#fff3f1" font-size="23" font-weight="700">$ release_status</text>
 <text x="34" y="103" fill="#f04452" font-size="39" font-weight="700">0.5.36</text><text x="36" y="131" fill="#b79b9b" font-size="14">CURRENT APP</text>
 <path d="M210 70v90" stroke="#482027" stroke-width="2"/>
-<text x="242" y="95" fill="#fff3f1" font-size="18" font-weight="700">Windows Setup</text><text x="242" y="123" fill="#b79b9b" font-size="14">CI-verified package</text><circle cx="248" cy="151" r="5" fill="#36d399"/><text x="263" y="156" fill="#72e6ae" font-size="13">Manifest verified</text>
+<text x="242" y="95" fill="#fff3f1" font-size="20" font-weight="700">Windows Setup</text><text x="242" y="123" fill="#b79b9b" font-size="16">CI-verified package</text><circle cx="248" cy="151" r="5" fill="#36d399"/><text x="263" y="156" fill="#72e6ae" font-size="15">Manifest verified</text>
 </svg>

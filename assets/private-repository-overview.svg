@@ -9,6 +9,6 @@ text { font-family: Consolas, 'Courier New', monospace; }
 </style></defs>
 <rect width="610" height="215" rx="20" fill="#10090b"/><rect x="1" y="1" width="608" height="213" rx="19" fill="none" stroke="#482027" stroke-width="2"/>
 <text x="32" y="44" fill="#fff3f1" font-size="23" font-weight="700">$ repositories</text>
-<text x="34" y="96" fill="#f04452" font-size="15">01</text><text x="76" y="96" fill="#fff3f1" font-size="17" font-weight="700">GrinchVault source</text><text x="76" y="120" fill="#b79b9b" font-size="13">Private repository · Python</text>
-<text x="34" y="161" fill="#f04452" font-size="15">02</text><text x="76" y="161" fill="#fff3f1" font-size="17" font-weight="700">Release workspace</text><text x="76" y="184" fill="#b79b9b" font-size="13">Private customer packages</text>
+<text x="34" y="96" fill="#f04452" font-size="15">01</text><text x="76" y="96" fill="#fff3f1" font-size="17" font-weight="700">GrinchVault source</text><text x="76" y="120" fill="#b79b9b" font-size="13">Private repository Â· Python</text>
+<text x="34" y="161" fill="#f04452" font-size="15">02</text><text x="76" y="161" fill="#fff3f1" font-size="18" font-weight="700">Release workspace</text><text x="76" y="184" fill="#b79b9b" font-size="15">Private customer packages</text>
 </svg>
