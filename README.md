@@ -1,26 +1,43 @@
 ﻿<div align="center">
-  <img src="assets/profile-header.svg" alt="c4ff-blip — building GrinchVault" width="100%" />
-  <p><strong>Building practical tools for Windows, automation, and reliable releases.</strong></p>
+  <img src="assets/c4ff-blip-profile-header.svg" alt="c4ff-blip — desktop software, automation, and release engineering" width="100%" />
+  <p><strong>Building practical Windows software with reliable installs and updates.</strong></p>
 </div>
 
-## About
+<p align="center">
+  <a href="https://github.com/c4ff-blip/d-n-app"><strong>GrinchVault source</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/c4ff-blip/monotaro-control-desk-releases"><strong>Release workspace</strong></a>
+</p>
 
-I build and maintain **GrinchVault**, a local-first Windows desktop workspace with a web-based dashboard and independently released tools. My focus is making the app easier to install, update, and use across different Windows computers.
+---
 
-## Current focus
+<img src="assets/current-work-and-release-history.svg" alt="Recent work: GrinchVault 0.5.36 installer fix, independent tool releases, signed update packages, and reliable Windows installs" width="100%" />
 
-- Improving the installer and app update path
-- Shipping TaobaoJP, RakutenJP, and Video Studio as independently versioned tools
-- Keeping builds verifiable and preserving local user data during updates
+<img src="assets/technology-stack.svg" alt="Technology stack: Python, HTML, CSS, JavaScript, GitHub Actions, Git, PowerShell, and Windows" width="100%" />
 
-## Toolkit
+<table>
+  <tr>
+    <td width="50%"><img src="assets/release-status.svg" alt="GrinchVault 0.5.36 Windows Setup, CI-verified package and verified release manifest" width="100%" /></td>
+    <td width="50%"><img src="assets/private-repository-overview.svg" alt="Private repositories for GrinchVault source and customer releases" width="100%" /></td>
+  </tr>
+</table>
 
-`Python` · `HTML` · `CSS` · `JavaScript` · `GitHub Actions` · `Windows packaging`
+<img src="assets/projects-and-release-work.svg" alt="Projects: GrinchVault desktop workspace, three independent tool channels, and the signed Windows update pipeline" width="100%" />
 
-## Project
+## What I build
 
-### GrinchVault
+**GrinchVault** is a local-first Windows desktop workspace with a web-based dashboard and optional tools. I focus on dependable setup, clear update paths, and keeping user data intact when the app changes.
 
-A Windows desktop workspace for local automation and productivity tools. The app and its optional tools use separate release paths where practical.
+### Current work
 
-> This repository is private by choice. GitHub does not display a private profile README on the public profile page.
+- Maintaining the Windows installer and signed app update channel
+- Releasing TaobaoJP, RakutenJP, and Video Studio as separate tool packages
+- Improving the install and update experience across Windows PCs
+
+### Technologies
+
+Python · HTML · CSS · JavaScript · GitHub Actions · Git · PowerShell · Windows
+
+---
+
+<p align="center"><sub>Private workspace · updated 21 Dec 2026 · no external stats widgets</sub></p>
