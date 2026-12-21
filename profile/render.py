@@ -83,12 +83,28 @@ svg("release-log.svg", "Recent product and release work", 1240, 292, body)
 
 
 # Stack tiles with matching geometry and a restrained icon tile treatment.
-stack = [("PY", "Python"), ("HTML", "HTML"), ("CSS", "CSS"), ("JS", "JavaScript"), ("CI", "GitHub Actions"), ("GIT", "Git"), ("PS", "PowerShell"), ("WIN", "Windows")]
+stack = ["Python", "HTML", "CSS", "JavaScript", "GitHub Actions", "Git", "PowerShell", "Windows"]
 body = f'<text x="32" y="44" fill="{TEXT}" font-size="23" font-weight="700">$ stack/</text>'
-for i, (symbol, label) in enumerate(stack):
+for i, label in enumerate(stack):
     x = 26 + i * 148
-    fs = 17 if len(symbol) > 3 else 21
-    body += f'<rect x="{x}" y="62" width="132" height="137" rx="13" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x+39}" y="78" width="54" height="54" rx="10" fill="{RED_DARK}"/><text x="{x+66}" y="{113}" text-anchor="middle" fill="{TEXT}" font-size="{fs}" font-weight="700">{symbol}</text><text x="{x+66}" y="166" text-anchor="middle" fill="{TEXT}" font-size="14">{escape(label)}</text>'
+    cx = x + 66
+    icon_y = 84
+    if label == "Python":
+        icon = f'<path d="M{cx-17} {icon_y+2}c0-8 6-13 14-13h14c5 0 8 4 8 9v13H{cx-3}c-4 0-7 3-7 7v6h-8c-7 0-12-5-12-12z" fill="{TEXT}"/><circle cx="{cx+5}" cy="{icon_y-4}" r="2.4" fill="{PANEL}"/><path d="M{cx+17} {icon_y+35}c0 8-6 13-14 13h-14c-5 0-8-4-8-9V{icon_y+26}H{cx+3}c4 0 7-3 7-7v-6h8c7 0 12 5 12 12z" fill="{TEXT}"/><circle cx="{cx-5}" cy="{icon_y+41}" r="2.4" fill="{PANEL}"/>'
+    elif label in ("HTML", "CSS"):
+        number = "5" if label == "HTML" else "3"
+        icon = f'<path d="M{cx-20} {icon_y-2}h40l-4 43-16 7-16-7z" fill="{TEXT}"/><text x="{cx}" y="{icon_y+31}" text-anchor="middle" fill="{PANEL}" font-size="27" font-weight="700">{number}</text>'
+    elif label == "JavaScript":
+        icon = f'<rect x="{cx-21}" y="{icon_y-1}" width="42" height="42" rx="3" fill="{TEXT}"/><text x="{cx+14}" y="{icon_y+30}" text-anchor="end" fill="{PANEL}" font-size="20" font-weight="700">JS</text>'
+    elif label == "GitHub Actions":
+        icon = f'<path d="M{cx} {icon_y+2}v29M{cx} {icon_y+15}l-15 12M{cx} {icon_y+15}l15 12" fill="none" stroke="{TEXT}" stroke-width="4" stroke-linecap="round"/><circle cx="{cx}" cy="{icon_y-1}" r="7" fill="{TEXT}"/><circle cx="{cx-16}" cy="{icon_y+31}" r="6" fill="{TEXT}"/><circle cx="{cx+16}" cy="{icon_y+31}" r="6" fill="{TEXT}"/>'
+    elif label == "Git":
+        icon = f'<path d="M{cx-15} {icon_y+8}l15 15 15-15M{cx} {icon_y+23}v15" fill="none" stroke="{TEXT}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="{cx-15}" cy="{icon_y+8}" r="6" fill="{TEXT}"/><circle cx="{cx+15}" cy="{icon_y+8}" r="6" fill="{TEXT}"/><circle cx="{cx}" cy="{icon_y+39}" r="6" fill="{TEXT}"/>'
+    elif label == "PowerShell":
+        icon = f'<rect x="{cx-25}" y="{icon_y-1}" width="50" height="39" rx="5" fill="none" stroke="{TEXT}" stroke-width="4"/><path d="M{cx-15} {icon_y+11}l11 8-11 8M{cx+3} {icon_y+29}h12" fill="none" stroke="{TEXT}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+    else:
+        icon = f'<path d="M{cx-24} {icon_y-1}l22-4v22h-22zM{cx+2} {icon_y-6}l22-4v27H{cx+2}zM{cx-24} {icon_y+21}h22v22l-22-4zM{cx+2} {icon_y+21}h22v27l-22-4z" fill="{TEXT}"/>'
+    body += f'<rect x="{x}" y="62" width="132" height="137" rx="13" fill="{PANEL}" stroke="{BORDER}"/>{icon}<text x="{cx}" y="166" text-anchor="middle" fill="{TEXT}" font-size="14">{escape(label)}</text>'
 svg("stack.svg", "Tools and technologies", 1240, 225, body)
 
 
