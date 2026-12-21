@@ -1,94 +1,141 @@
-﻿from pathlib import Path
+from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1] / "assets"
-ROOT.mkdir(exist_ok=True)
-BG, PANEL, BORDER = "#10090b", "#180d10", "#482027"
-TEXT, MUTED, RED, SOFT = "#fff3f1", "#b79b9b", "#f04452", "#8e202b"
+ROOT.mkdir(parents=True, exist_ok=True)
 
-def svg(name, width, height, body):
-    document = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
-<title id="title">{escape(name)}</title><desc id="desc">GitHub profile card for c4ff-blip.</desc>
-<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="12" height="12" rx="3" fill="{SOFT}" opacity=".24"/></pattern><style>
-text {{ font-family: Consolas, 'Courier New', monospace; }}
-@keyframes shimmer {{ 0%, 12% {{ opacity:.35 }} 45%, 75% {{ opacity:1 }} 100% {{ opacity:.55 }} }}
-@keyframes rise {{ 0%, 10% {{ transform:translateY(12px); opacity:.3 }} 42%, 82% {{ transform:translateY(0); opacity:1 }} 100% {{ transform:translateY(0); opacity:.8 }} }}
-.pulse {{ animation:shimmer 12s ease-in-out infinite }} .rise {{ animation:rise 12s ease-in-out infinite }}
-@media (prefers-reduced-motion: reduce) {{ .pulse,.rise {{ animation:none }} }}
-</style></defs>
-<rect width="{width}" height="{height}" rx="20" fill="{BG}"/><rect x="1" y="1" width="{width-2}" height="{height-2}" rx="19" fill="none" stroke="{BORDER}" stroke-width="2"/>
-{body}
-</svg>'''
-    filename = name.lower().replace(" ", "-") + ".svg"
-    (ROOT / filename).write_text(document, encoding="utf-8")
+BG = "#0d0b0c"
+PANEL = "#170b0d"
+TILE = "#260f12"
+BORDER = "#4b1b23"
+RED = "#f6384b"
+RED_DARK = "#9c1726"
+TEXT = "#fff4f1"
+MUTED = "#b69a9a"
+GREEN = "#35d399"
 
-# Hero / pixel-grid identity card.
-mark = f'''<rect x="64" y="85" width="178" height="168" rx="16" fill="#211013" stroke="{BORDER}"/>
-<g fill="{RED}"><rect x="88" y="107" width="12" height="12" rx="3"/><rect x="105" y="107" width="12" height="12" rx="3"/><rect x="122" y="107" width="12" height="12" rx="3"/><rect x="139" y="107" width="12" height="12" rx="3"/><rect x="156" y="107" width="12" height="12" rx="3"/><rect x="173" y="107" width="12" height="12" rx="3"/><rect x="190" y="107" width="12" height="12" rx="3"/><rect x="207" y="107" width="12" height="12" rx="3"/></g>
-<text x="153" y="185" text-anchor="middle" fill="{TEXT}" font-size="58" font-weight="700" letter-spacing="-4">GV</text>
-<text x="153" y="220" text-anchor="middle" fill="{RED}" font-size="12" font-weight="700" letter-spacing="2">GRINCHVAULT</text>'''
-body = f'''<rect x="20" y="20" width="1200" height="300" rx="15" fill="url(#grid)"/>
-<rect x="48" y="68" width="210" height="205" rx="18" fill="{PANEL}" stroke="{BORDER}"/>
-{mark}
-<text x="302" y="128" fill="{TEXT}" font-size="58" font-weight="700" letter-spacing="2">c4ff-blip</text>
-<text x="305" y="169" fill="{RED}" font-size="19" letter-spacing="2">DESKTOP SOFTWARE  /  AUTOMATION  /  RELEASES</text>
-<text x="305" y="213" fill="{MUTED}" font-size="21">Building GrinchVault and making Windows installs dependable.</text>
-<rect x="930" y="236" width="240" height="54" rx="10" fill="{PANEL}" stroke="{BORDER}"/>
-<circle cx="956" cy="263" r="7" fill="#36d399" class="pulse"/><text x="976" y="270" fill="{TEXT}" font-size="17">LATEST APP  v0.5.36</text>'''
-svg("c4ff-blip profile header", 1240, 340, body)
 
-# Terminal-style git log / about card.
-lines = [
-    ("ship", "GrinchVault 0.5.36", "Windows installer path fix"),
-    ("build", "Independent tool channels", "TaobaoJP / RakutenJP / Video Studio"),
-    ("verify", "Signed update packages", "CI build + SHA-256 manifest"),
-    ("focus", "Reliable installs", "Across different Windows PCs"),
+def svg(filename, title, width, height, body):
+    source = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t d">
+<title id="t">{escape(title)}</title><desc id="d">Pixel-grid profile artwork for c4ff-blip.</desc>
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="12" height="12" rx="3" fill="{RED_DARK}" opacity=".29"/></pattern><style>text{{font-family:Consolas,'Courier New',monospace}}@media(prefers-reduced-motion:reduce){{.pulse{{animation:none}}}}@keyframes blink{{0%,100%{{opacity:1}}50%{{opacity:.45}}}}.pulse{{animation:blink 2.8s ease-in-out infinite}}</style></defs>
+<rect width="{width}" height="{height}" rx="20" fill="{BG}"/><rect x="1" y="1" width="{width-2}" height="{height-2}" rx="19" fill="none" stroke="{BORDER}" stroke-width="2"/>{body}</svg>'''
+    (ROOT / filename).write_text(source, encoding="utf-8")
+
+
+# A real bitmap wordmark: every pixel is a vector square, so the title remains
+# pixel art instead of falling back to GitHub's or the browser's monospace font.
+FONT = {
+    "c": ["00000", "00000", "01111", "10000", "10000", "10001", "01110"],
+    "4": ["00100", "01100", "10100", "11111", "00100", "00100", "00100"],
+    "f": ["00111", "01000", "01000", "11110", "01000", "01000", "01000"],
+    "-": ["00000", "00000", "00000", "11111", "00000", "00000", "00000"],
+    "b": ["10000", "10000", "10110", "11001", "10001", "10001", "11110"],
+    "l": ["11000", "01000", "01000", "01000", "01000", "01000", "11100"],
+    "i": ["00100", "00000", "01100", "00100", "00100", "00100", "01110"],
+    "p": ["00000", "00000", "11110", "10001", "11110", "10000", "10000"],
+}
+
+
+def pixel_word(text, x, y, cell=10, gap=3, color=RED):
+    chunks = []
+    cursor = x
+    for char in text:
+        matrix = FONT[char]
+        for row, bits in enumerate(matrix):
+            for col, bit in enumerate(bits):
+                if bit == "1":
+                    px, py = cursor + col * (cell + gap), y + row * (cell + gap)
+                    chunks.append(f'<rect x="{px}" y="{py}" width="{cell}" height="{cell}" rx="2" fill="{color}"/>')
+        cursor += 5 * (cell + gap) + cell * 1.2
+    return "".join(chunks)
+
+
+# Header composition: branded pixel avatar, custom bitmap lettering, role and location.
+mark = []
+for row, bits in enumerate([
+    "001111100", "011000110", "110000011", "110110011", "110110011",
+    "110000011", "110000011", "011000110", "001111100",
+]):
+    for col, bit in enumerate(bits):
+        if bit == "1":
+            mark.append(f'<rect x="{91+col*14}" y="{95+row*14}" width="10" height="10" rx="2" fill="{RED}"/>')
+hero = '<rect x="34" y="40" width="255" height="260" rx="18" fill="url(#grid)"/><rect x="48" y="52" width="227" height="236" rx="18" fill="{PANEL}" stroke="{BORDER}"/>'.format(PANEL=PANEL, BORDER=BORDER) + "".join(mark)
+hero += f'<text x="161" y="228" text-anchor="middle" fill="{TEXT}" font-size="24" font-weight="700" letter-spacing="2">GV</text><text x="161" y="253" text-anchor="middle" fill="{RED}" font-size="10" font-weight="700" letter-spacing="2">GRINCHVAULT</text>'
+hero += '<rect x="329" y="39" width="875" height="263" rx="17" fill="url(#grid)"/>'
+hero += pixel_word("c4ff-blip", 363, 80, cell=12, gap=3)
+hero += f'<text x="364" y="226" fill="{TEXT}" font-size="24" font-weight="700">Windows desktop software &amp; automation</text><text x="364" y="263" fill="{MUTED}" font-size="19">Building GrinchVault and dependable release tools</text><circle cx="1030" cy="280" r="5" fill="{GREEN}" class="pulse"/><text x="1045" y="286" fill="{MUTED}" font-size="14">VIET NAM</text>'
+svg("profile-header.svg", "c4ff-blip | Windows software and automation", 1240, 340, hero)
+
+
+# Release work timeline. Entries describe known product work, not invented commit IDs.
+items = [
+    ("APP", "GrinchVault 0.5.36", "Windows installer and update flow"),
+    ("TOOLS", "Independent tool packages", "TaobaoJP · RakutenJP · Video Studio"),
+    ("UPDATE", "Signed release packages", "Versioned artifacts and manifests"),
+    ("FOCUS", "Reliable installs", "Across everyday Windows PCs"),
 ]
-body = f'<text x="34" y="48" fill="{TEXT}" font-size="23" font-weight="700">$ git log --graph --oneline</text><path d="M48 82v{len(lines)*44}" stroke="{SOFT}" stroke-width="3"/>'
-for i, (kind, title, detail) in enumerate(lines):
-    y = 92 + i * 44
-    body += f'<circle cx="48" cy="{y-6}" r="7" fill="{RED}"/><text x="72" y="{y}" fill="{RED}" font-size="18">{escape(kind)}:</text><text x="152" y="{y}" fill="{TEXT}" font-size="20" font-weight="700">{escape(title)}</text><text x="720" y="{y}" fill="{MUTED}" font-size="17">{escape(detail)}</text>'
-svg("current work and release history", 1240, 285, body)
+body = f'<text x="34" y="48" fill="{TEXT}" font-size="23" font-weight="700">$ release.log</text><path d="M50 83v176" stroke="{RED_DARK}" stroke-width="3"/>'
+for i, (tag, title, detail) in enumerate(items):
+    y = 96 + i * 47
+    body += f'<rect x="43" y="{y-10}" width="14" height="14" rx="3" fill="{RED}"/><text x="78" y="{y+2}" fill="{RED}" font-size="14" font-weight="700">{tag}</text><text x="178" y="{y+2}" fill="{TEXT}" font-size="19" font-weight="700">{escape(title)}</text><text x="660" y="{y+2}" fill="{MUTED}" font-size="16">{escape(detail)}</text>'
+svg("release-log.svg", "Recent product and release work", 1240, 292, body)
 
-# Stack tile card.
-stack = [("PY", "Python"), ("HT", "HTML"), ("CS", "CSS"), ("JS", "JavaScript"), ("GH", "GitHub Actions"), ("GT", "Git"), ("PS", "PowerShell"), ("WN", "Windows")]
-body = f'<text x="32" y="42" fill="{TEXT}" font-size="23" font-weight="700">$ stack/</text>'
-for i, (mark, label) in enumerate(stack):
-    x = 28 + i * 148
-    body += f'<g class="rise" style="animation-delay:{i*0.18}s"><rect x="{x}" y="60" width="132" height="138" rx="13" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x+38}" y="78" width="56" height="56" rx="12" fill="{SOFT}"/><text x="{x+66}" y="{117}" text-anchor="middle" fill="{TEXT}" font-size="22" font-weight="700">{mark}</text><text x="{x+66}" y="163" text-anchor="middle" fill="{TEXT}" font-size="16">{escape(label)}</text></g>'
-svg("technology stack", 1240, 225, body)
 
-# Language breakdown from the GrinchVault project source snapshot.
-languages = [("Python", "98.62%", 316), ("JavaScript", "1.08%", 4), ("PowerShell", "0.16%", 2), ("Batchfile", "0.08%", 2), ("VBScript", "0.04%", 2), ("HTML", "0.03%", 2)]
-body = f'<text x="30" y="40" fill="{TEXT}" font-size="22" font-weight="700">$ cloc --languages</text>'
-for i, (label, percent, bar) in enumerate(languages):
-    y = 75 + i * 32
-    body += f'<text x="32" y="{y+15}" fill="{TEXT}" font-size="16">{label}</text><rect x="145" y="{y}" width="320" height="18" rx="5" fill="#2b171a"/><rect x="145" y="{y}" width="{bar}" height="18" rx="5" fill="{RED}"/><text x="490" y="{y+15}" fill="{MUTED}" font-size="16">{percent}</text>'
-svg("repository language breakdown", 610, 285, body)
+# Stack tiles with matching geometry and a restrained icon tile treatment.
+stack = [("PY", "Python"), ("HTML", "HTML"), ("CSS", "CSS"), ("JS", "JavaScript"), ("CI", "GitHub Actions"), ("GIT", "Git"), ("PS", "PowerShell"), ("WIN", "Windows")]
+body = f'<text x="32" y="44" fill="{TEXT}" font-size="23" font-weight="700">$ stack/</text>'
+for i, (symbol, label) in enumerate(stack):
+    x = 26 + i * 148
+    fs = 17 if len(symbol) > 3 else 21
+    body += f'<rect x="{x}" y="62" width="132" height="137" rx="13" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x+39}" y="78" width="54" height="54" rx="10" fill="{RED_DARK}"/><text x="{x+66}" y="{113}" text-anchor="middle" fill="{TEXT}" font-size="{fs}" font-weight="700">{symbol}</text><text x="{x+66}" y="166" text-anchor="middle" fill="{TEXT}" font-size="14">{escape(label)}</text>'
+svg("stack.svg", "Tools and technologies", 1240, 225, body)
 
-# Four compact project cards, matching the visual rhythm of the reference.
+
+# Product status panel: factual current version and three independently distributed tools.
+body = f'''<text x="32" y="44" fill="{TEXT}" font-size="23" font-weight="700">$ release_status</text>
+<text x="34" y="104" fill="{RED}" font-size="39" font-weight="700">0.5.36</text><text x="36" y="132" fill="{MUTED}" font-size="14">CURRENT APP</text>
+<path d="M210 70v90" stroke="{BORDER}" stroke-width="2"/><text x="242" y="94" fill="{TEXT}" font-size="20" font-weight="700">Windows desktop</text><text x="242" y="122" fill="{MUTED}" font-size="16">GrinchVault</text>
+<circle cx="248" cy="151" r="5" fill="{GREEN}"/><text x="263" y="156" fill="{TEXT}" font-size="15">3 separately packaged tools</text>'''
+svg("release-status.svg", "Current app and tool distribution", 610, 185, body)
+
+
+# Language shares are intentionally omitted: the source application is private and the
+# small profile-generator repository is not a meaningful portfolio language breakdown.
+facts = [("PROJECTS", "GrinchVault", "Windows desktop workspace"), ("TOOLS", "TaobaoJP · RakutenJP", "Independent tool packages"), ("MEDIA", "Video Studio", "Desktop video workflow")]
+body = f'<text x="30" y="42" fill="{TEXT}" font-size="22" font-weight="700">$ what_i_build</text>'
+for i, (kind, title, detail) in enumerate(facts):
+    y = 77 + i * 61
+    body += f'<circle cx="42" cy="{y}" r="5" fill="{RED}"/><text x="60" y="{y+5}" fill="{RED}" font-size="12" font-weight="700">{kind}</text><text x="180" y="{y+5}" fill="{TEXT}" font-size="16" font-weight="700">{escape(title)}</text><text x="180" y="{y+25}" fill="{MUTED}" font-size="13">{escape(detail)}</text>'
+svg("what-i-build.svg", "What I build", 610, 255, body)
+
+
+# Activity panel has no synthetic contribution counts or calendar cells. GitHub already
+# renders the account's real contribution graph beside/on the profile page.
+body = f'''<text x="32" y="44" fill="{TEXT}" font-size="22" font-weight="700">$ profile_activity</text>
+<text x="34" y="91" fill="{RED}" font-size="18" font-weight="700">Public profile</text><text x="34" y="122" fill="{MUTED}" font-size="15">Live contributions, repositories and activity are shown by GitHub.</text>
+<path d="M34 151h1172" stroke="{BORDER}" stroke-width="2"/><text x="34" y="184" fill="{TEXT}" font-size="15">Focus: Windows desktop software · automation · release engineering</text>'''
+svg("profile-activity.svg", "GitHub profile activity", 1240, 220, body)
+
+
 projects = [
-    ("GrinchVault", "Windows desktop", "Dashboard / installer", "DESKTOP APP"),
-    ("TaobaoJP", "Registration tool", "Independent package", "TOOL"),
-    ("RakutenJP", "Registration tool", "Independent package", "TOOL"),
-    ("Video Studio", "Desktop video tool", "Captions / voice / music", "TOOL"),
+    ("GrinchVault", "Windows desktop workspace", "Dashboard · installer · updates", "DESKTOP APP"),
+    ("TaobaoJP", "Registration workflow", "Independently packaged tool", "TOOL"),
+    ("RakutenJP", "Registration workflow", "Independently packaged tool", "TOOL"),
+    ("Video Studio", "Desktop video workflow", "Captions · voice · music", "TOOL"),
 ]
 body = f'<text x="28" y="40" fill="{TEXT}" font-size="22" font-weight="700">$ ls projects/</text>'
 for i, (title, desc, sub, tag) in enumerate(projects):
     x = 22 + i * 300
-    body += f'<rect x="{x}" y="58" width="282" height="178" rx="13" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x+18}" y="78" width="10" height="10" rx="3" fill="{RED}"/><text x="{x+40}" y="91" fill="{TEXT}" font-size="20" font-weight="700">{escape(title)}</text><text x="{x+18}" y="126" fill="{TEXT}" font-size="15">{escape(desc)}</text><text x="{x+18}" y="151" fill="{MUTED}" font-size="14">{escape(sub)}</text><rect x="{x+18}" y="184" width="{min(148, 18+len(tag)*7)}" height="27" rx="7" fill="#35151a"/><text x="{x+29}" y="202" fill="{RED}" font-size="10" font-weight="700">{escape(tag)}</text>'
-svg("projects and release work", 1240, 260, body)
+    body += f'<rect x="{x}" y="58" width="282" height="178" rx="13" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x+18}" y="78" width="10" height="10" rx="3" fill="{RED}"/><text x="{x+40}" y="91" fill="{TEXT}" font-size="18" font-weight="700">{escape(title)}</text><text x="{x+18}" y="126" fill="{TEXT}" font-size="14">{escape(desc)}</text><text x="{x+18}" y="151" fill="{MUTED}" font-size="13">{escape(sub)}</text><rect x="{x+18}" y="184" width="{min(148, 18+len(tag)*7)}" height="27" rx="7" fill="#35151a"/><text x="{x+29}" y="202" fill="{RED}" font-size="10" font-weight="700">{tag}</text>'
+svg("projects.svg", "GrinchVault and independent tool packages", 1240, 260, body)
 
-# Status panel: factual, no invented contribution counts.
-body = f'''<text x="32" y="44" fill="{TEXT}" font-size="23" font-weight="700">$ release_status</text>
-<text x="34" y="103" fill="{RED}" font-size="39" font-weight="700">0.5.36</text><text x="36" y="131" fill="{MUTED}" font-size="14">CURRENT APP</text>
-<path d="M210 70v90" stroke="{BORDER}" stroke-width="2"/>
-<text x="242" y="95" fill="{TEXT}" font-size="20" font-weight="700">Windows Setup</text><text x="242" y="123" fill="{MUTED}" font-size="16">CI-verified package</text><circle cx="248" cy="151" r="5" fill="#36d399"/><text x="263" y="156" fill="#72e6ae" font-size="15">Manifest verified</text>'''
-svg("release status", 610, 185, body)
 
-# Project overview card for the profile page.
-body = f'''<text x="32" y="44" fill="{TEXT}" font-size="23" font-weight="700">$ project_focus</text>
-<text x="34" y="96" fill="{RED}" font-size="15">01</text><text x="76" y="96" fill="{TEXT}" font-size="18" font-weight="700">GrinchVault</text><text x="76" y="122" fill="{MUTED}" font-size="15">Windows desktop / Python</text>
-<text x="34" y="164" fill="{RED}" font-size="15">02</text><text x="76" y="164" fill="{TEXT}" font-size="18" font-weight="700">Independent tools</text><text x="76" y="190" fill="{MUTED}" font-size="15">TaobaoJP / RakutenJP / Video Studio</text>'''
-svg("project overview", 610, 220, body)
-
+# Footer strip echoes the sample's pixel bar without claiming a fake push status.
+body = f'<text x="32" y="43" fill="{TEXT}" font-size="21" font-weight="700">$ build_notes</text>'
+for i in range(48):
+    x = 34 + i * 24
+    color = RED_DARK if i < 13 else RED if i < 35 else "#ff6975"
+    body += f'<rect x="{x}" y="65" width="18" height="20" rx="4" fill="{color}"/>'
+body += f'<text x="34" y="116" fill="{MUTED}" font-size="16">Installer reliability · separate tools · practical Windows software</text>'
+svg("build-notes.svg", "Current focus", 1240, 142, body)

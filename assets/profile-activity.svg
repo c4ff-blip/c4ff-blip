@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="220" viewBox="0 0 1240 220" role="img" aria-labelledby="t d">
+<title id="t">GitHub profile activity</title><desc id="d">Pixel-grid profile artwork for c4ff-blip.</desc>
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="12" height="12" rx="3" fill="#9c1726" opacity=".29"/></pattern><style>text{font-family:Consolas,'Courier New',monospace}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}@keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}.pulse{animation:blink 2.8s ease-in-out infinite}</style></defs>
+<rect width="1240" height="220" rx="20" fill="#0d0b0c"/><rect x="1" y="1" width="1238" height="218" rx="19" fill="none" stroke="#4b1b23" stroke-width="2"/><text x="32" y="44" fill="#fff4f1" font-size="22" font-weight="700">$ profile_activity</text>
+<text x="34" y="91" fill="#f6384b" font-size="18" font-weight="700">Public profile</text><text x="34" y="122" fill="#b69a9a" font-size="15">Live contributions, repositories and activity are shown by GitHub.</text>
+<path d="M34 151h1172" stroke="#4b1b23" stroke-width="2"/><text x="34" y="184" fill="#fff4f1" font-size="15">Focus: Windows desktop software · automation · release engineering</text></svg>
