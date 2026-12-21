@@ -1,8 +1,9 @@
-﻿from pathlib import Path
+from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1] / "assets"
 ROOT.mkdir(exist_ok=True)
+avatar_pixels = (Path(__file__).with_name("avatar-grid.svg")).read_text(encoding="utf-8")
 BG, PANEL, BORDER = "#10090b", "#180d10", "#482027"
 TEXT, MUTED, RED, SOFT = "#fff3f1", "#b79b9b", "#f04452", "#8e202b"
 
@@ -25,13 +26,7 @@ text {{ font-family: Consolas, 'Courier New', monospace; }}
 # Hero / pixel-grid identity card.
 body = f'''<rect x="20" y="20" width="1200" height="300" rx="15" fill="url(#grid)"/>
 <rect x="48" y="68" width="210" height="205" rx="18" fill="{PANEL}" stroke="{BORDER}"/>
-<g fill="{RED}" class="pulse">
-<rect x="86" y="106" width="22" height="22" rx="5"/><rect x="114" y="106" width="22" height="22" rx="5"/><rect x="142" y="106" width="22" height="22" rx="5"/><rect x="170" y="106" width="22" height="22" rx="5"/>
-<rect x="86" y="134" width="22" height="22" rx="5"/><rect x="170" y="134" width="22" height="22" rx="5"/>
-<rect x="86" y="162" width="22" height="22" rx="5"/><rect x="114" y="162" width="22" height="22" rx="5"/><rect x="142" y="162" width="22" height="22" rx="5"/>
-<rect x="86" y="190" width="22" height="22" rx="5"/><rect x="142" y="190" width="22" height="22" rx="5"/><rect x="170" y="190" width="22" height="22" rx="5"/>
-<rect x="86" y="218" width="22" height="22" rx="5"/><rect x="170" y="218" width="22" height="22" rx="5"/>
-</g>
+{avatar_pixels}
 <text x="302" y="128" fill="{TEXT}" font-size="58" font-weight="700" letter-spacing="2">c4ff-blip</text>
 <text x="305" y="169" fill="{RED}" font-size="19" letter-spacing="2">DESKTOP SOFTWARE  /  AUTOMATION  /  RELEASES</text>
 <text x="305" y="213" fill="{MUTED}" font-size="21">Building GrinchVault and making Windows installs dependable.</text>
@@ -60,17 +55,26 @@ for i, (mark, label) in enumerate(stack):
     body += f'<g class="rise" style="animation-delay:{i*0.18}s"><rect x="{x}" y="60" width="132" height="138" rx="13" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x+38}" y="78" width="56" height="56" rx="12" fill="{SOFT}"/><text x="{x+66}" y="{117}" text-anchor="middle" fill="{TEXT}" font-size="22" font-weight="700">{mark}</text><text x="{x+66}" y="163" text-anchor="middle" fill="{TEXT}" font-size="13">{escape(label)}</text></g>'
 svg("technology stack", 1240, 225, body)
 
-# Project cards.
+# Language breakdown from the private d-n-app repository API snapshot.
+languages = [("Python", "98.62%", 316), ("JavaScript", "1.08%", 4), ("PowerShell", "0.16%", 2), ("Batchfile", "0.08%", 2), ("VBScript", "0.04%", 2), ("HTML", "0.03%", 2)]
+body = f'<text x="30" y="40" fill="{TEXT}" font-size="22" font-weight="700">$ cloc --languages</text>'
+for i, (label, percent, bar) in enumerate(languages):
+    y = 75 + i * 32
+    body += f'<text x="32" y="{y+15}" fill="{TEXT}" font-size="13">{label}</text><rect x="145" y="{y}" width="320" height="18" rx="5" fill="#2b171a"/><rect x="145" y="{y}" width="{bar}" height="18" rx="5" fill="{RED}"/><text x="490" y="{y+15}" fill="{MUTED}" font-size="13">{percent}</text>'
+svg("repository language breakdown", 610, 285, body)
+
+# Four compact project cards, matching the visual rhythm of the reference.
 projects = [
-    ("GrinchVault", "Windows desktop workspace", "Dashboard, installer, local tools", "PRIVATE SOURCE"),
-    ("Tool releases", "Independent tool versions", "TaobaoJP / RakutenJP / Video Studio", "3 TOOL CHANNELS"),
-    ("Update pipeline", "Verified Windows releases", "CI manifest, signed update, rollback", "APP v0.5.36"),
+    ("GrinchVault", "Windows desktop", "Dashboard / installer", "PRIVATE APP"),
+    ("TaobaoJP", "Registration tool", "Independent package", "TOOL"),
+    ("RakutenJP", "Registration tool", "Independent package", "TOOL"),
+    ("Video Studio", "Desktop video tool", "Captions / voice / music", "TOOL"),
 ]
-body = f'<text x="32" y="42" fill="{TEXT}" font-size="23" font-weight="700">$ ls projects/</text>'
+body = f'<text x="28" y="40" fill="{TEXT}" font-size="22" font-weight="700">$ ls projects/</text>'
 for i, (title, desc, sub, tag) in enumerate(projects):
-    x = 28 + i * 398
-    body += f'<rect x="{x}" y="62" width="376" height="180" rx="14" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x+22}" y="83" width="11" height="11" rx="3" fill="{RED}"/><text x="{x+46}" y="97" fill="{TEXT}" font-size="20" font-weight="700">{escape(title)}</text><text x="{x+22}" y="137" fill="{TEXT}" font-size="16">{escape(desc)}</text><text x="{x+22}" y="164" fill="{MUTED}" font-size="14">{escape(sub)}</text><rect x="{x+22}" y="190" width="{min(176, 20+len(tag)*8)}" height="28" rx="7" fill="#35151a"/><text x="{x+34}" y="209" fill="{RED}" font-size="12" font-weight="700">{escape(tag)}</text>'
-svg("projects and release work", 1240, 270, body)
+    x = 22 + i * 300
+    body += f'<rect x="{x}" y="58" width="282" height="178" rx="13" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x+18}" y="78" width="10" height="10" rx="3" fill="{RED}"/><text x="{x+40}" y="91" fill="{TEXT}" font-size="17" font-weight="700">{escape(title)}</text><text x="{x+18}" y="126" fill="{TEXT}" font-size="13">{escape(desc)}</text><text x="{x+18}" y="151" fill="{MUTED}" font-size="12">{escape(sub)}</text><rect x="{x+18}" y="184" width="{min(148, 18+len(tag)*7)}" height="27" rx="7" fill="#35151a"/><text x="{x+29}" y="202" fill="{RED}" font-size="10" font-weight="700">{escape(tag)}</text>'
+svg("projects and release work", 1240, 260, body)
 
 # Status panel: factual, no invented contribution counts.
 body = f'''<text x="32" y="44" fill="{TEXT}" font-size="23" font-weight="700">$ release_status</text>

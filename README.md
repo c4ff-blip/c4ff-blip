@@ -18,11 +18,13 @@
 <table>
   <tr>
     <td width="50%"><img src="assets/release-status.svg" alt="GrinchVault 0.5.36 Windows Setup, CI-verified package and verified release manifest" width="100%" /></td>
-    <td width="50%"><img src="assets/private-repository-overview.svg" alt="Private repositories for GrinchVault source and customer releases" width="100%" /></td>
+    <td width="50%"><img src="assets/repository-language-breakdown.svg" alt="GrinchVault source repository language breakdown, led by Python at 98.62 percent" width="100%" /></td>
   </tr>
 </table>
 
-<img src="assets/projects-and-release-work.svg" alt="Projects: GrinchVault desktop workspace, three independent tool channels, and the signed Windows update pipeline" width="100%" />
+<img src="assets/projects-and-release-work.svg" alt="Four project cards for GrinchVault, TaobaoJP, RakutenJP, and Video Studio" width="100%" />
+
+<img src="assets/private-repository-overview.svg" alt="Private repositories for GrinchVault source and customer releases" width="100%" />
 
 ## What I build
 
@@ -40,4 +42,4 @@ Python · HTML · CSS · JavaScript · GitHub Actions · Git · PowerShell · Wi
 
 ---
 
-<p align="center"><sub>Private workspace · updated 21 Dec 2026 · no external stats widgets</sub></p>
+<p align="center"><sub>Private workspace · updated 21 Dec 2026 · project and language snapshot from GitHub</sub></p>
