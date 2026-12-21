@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="285" viewBox="0 0 1240 285" role="img" aria-labelledby="title desc">
-<title id="title">current work and release history</title><desc id="desc">Private portfolio card for c4ff-blip.</desc>
+<title id="title">current work and release history</title><desc id="desc">GitHub profile card for c4ff-blip.</desc>
 <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="12" height="12" rx="3" fill="#8e202b" opacity=".24"/></pattern><style>
 text { font-family: Consolas, 'Courier New', monospace; }
 @keyframes shimmer { 0%, 12% { opacity:.35 } 45%, 75% { opacity:1 } 100% { opacity:.55 } }

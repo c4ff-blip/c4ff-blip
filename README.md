@@ -1,13 +1,8 @@
 ﻿<div align="center">
   <img src="assets/c4ff-blip-profile-header.svg" alt="c4ff-blip — desktop software, automation, and release engineering" width="100%" />
   <p><strong>Building practical Windows software with reliable installs and updates.</strong></p>
+  <p>Python &nbsp;·&nbsp; Windows &nbsp;·&nbsp; Automation &nbsp;·&nbsp; Release engineering</p>
 </div>
-
-<p align="center">
-  <a href="https://github.com/c4ff-blip/d-n-app"><strong>GrinchVault source</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/c4ff-blip/monotaro-control-desk-releases"><strong>Release workspace</strong></a>
-</p>
 
 ---
 
@@ -18,13 +13,15 @@
 <table>
   <tr>
     <td width="50%"><img src="assets/release-status.svg" alt="GrinchVault 0.5.36 Windows Setup, CI-verified package and verified release manifest" width="100%" /></td>
-    <td width="50%"><img src="assets/repository-language-breakdown.svg" alt="GrinchVault source repository language breakdown, led by Python at 98.62 percent" width="100%" /></td>
+    <td width="50%"><img src="assets/repository-language-breakdown.svg" alt="GrinchVault language distribution: Python 98.62 percent, JavaScript 1.08 percent, with other languages" width="100%" /></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="assets/projects-and-release-work.svg" alt="Four project cards for GrinchVault, TaobaoJP, RakutenJP, and Video Studio" width="100%" /></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="assets/project-overview.svg" alt="Project focus: GrinchVault and independently released tools" width="100%" /></td>
   </tr>
 </table>
-
-<img src="assets/projects-and-release-work.svg" alt="Four project cards for GrinchVault, TaobaoJP, RakutenJP, and Video Studio" width="100%" />
-
-<img src="assets/private-repository-overview.svg" alt="Private repositories for GrinchVault source and customer releases" width="100%" />
 
 ## What I build
 
@@ -42,4 +39,5 @@ Python · HTML · CSS · JavaScript · GitHub Actions · Git · PowerShell · Wi
 
 ---
 
-<p align="center"><sub>Private workspace · updated 21 Dec 2026 · project and language snapshot from GitHub</sub></p>
+<p align="center"><sub>Profile README · updated 21 Dec 2026</sub></p>
+

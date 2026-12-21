@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1] / "assets"
@@ -8,7 +8,7 @@ TEXT, MUTED, RED, SOFT = "#fff3f1", "#b79b9b", "#f04452", "#8e202b"
 
 def svg(name, width, height, body):
     document = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
-<title id="title">{escape(name)}</title><desc id="desc">Private portfolio card for c4ff-blip.</desc>
+<title id="title">{escape(name)}</title><desc id="desc">GitHub profile card for c4ff-blip.</desc>
 <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="12" height="12" rx="3" fill="{SOFT}" opacity=".24"/></pattern><style>
 text {{ font-family: Consolas, 'Courier New', monospace; }}
 @keyframes shimmer {{ 0%, 12% {{ opacity:.35 }} 45%, 75% {{ opacity:1 }} 100% {{ opacity:.55 }} }}
@@ -58,7 +58,7 @@ for i, (mark, label) in enumerate(stack):
     body += f'<g class="rise" style="animation-delay:{i*0.18}s"><rect x="{x}" y="60" width="132" height="138" rx="13" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x+38}" y="78" width="56" height="56" rx="12" fill="{SOFT}"/><text x="{x+66}" y="{117}" text-anchor="middle" fill="{TEXT}" font-size="22" font-weight="700">{mark}</text><text x="{x+66}" y="163" text-anchor="middle" fill="{TEXT}" font-size="16">{escape(label)}</text></g>'
 svg("technology stack", 1240, 225, body)
 
-# Language breakdown from the private d-n-app repository API snapshot.
+# Language breakdown from the GrinchVault project source snapshot.
 languages = [("Python", "98.62%", 316), ("JavaScript", "1.08%", 4), ("PowerShell", "0.16%", 2), ("Batchfile", "0.08%", 2), ("VBScript", "0.04%", 2), ("HTML", "0.03%", 2)]
 body = f'<text x="30" y="40" fill="{TEXT}" font-size="22" font-weight="700">$ cloc --languages</text>'
 for i, (label, percent, bar) in enumerate(languages):
@@ -68,7 +68,7 @@ svg("repository language breakdown", 610, 285, body)
 
 # Four compact project cards, matching the visual rhythm of the reference.
 projects = [
-    ("GrinchVault", "Windows desktop", "Dashboard / installer", "PRIVATE APP"),
+    ("GrinchVault", "Windows desktop", "Dashboard / installer", "DESKTOP APP"),
     ("TaobaoJP", "Registration tool", "Independent package", "TOOL"),
     ("RakutenJP", "Registration tool", "Independent package", "TOOL"),
     ("Video Studio", "Desktop video tool", "Captions / voice / music", "TOOL"),
@@ -86,8 +86,9 @@ body = f'''<text x="32" y="44" fill="{TEXT}" font-size="23" font-weight="700">$ 
 <text x="242" y="95" fill="{TEXT}" font-size="20" font-weight="700">Windows Setup</text><text x="242" y="123" fill="{MUTED}" font-size="16">CI-verified package</text><circle cx="248" cy="151" r="5" fill="#36d399"/><text x="263" y="156" fill="#72e6ae" font-size="15">Manifest verified</text>'''
 svg("release status", 610, 185, body)
 
-# Links panel with only known private repositories.
-body = f'''<text x="32" y="44" fill="{TEXT}" font-size="23" font-weight="700">$ repositories</text>
-<text x="34" y="96" fill="{RED}" font-size="15">01</text><text x="76" y="96" fill="{TEXT}" font-size="17" font-weight="700">GrinchVault source</text><text x="76" y="120" fill="{MUTED}" font-size="13">Private repository Â· Python</text>
-<text x="34" y="161" fill="{RED}" font-size="15">02</text><text x="76" y="161" fill="{TEXT}" font-size="18" font-weight="700">Release workspace</text><text x="76" y="184" fill="{MUTED}" font-size="15">Private customer packages</text>'''
-svg("private repository overview", 610, 215, body)
+# Project overview card for the profile page.
+body = f'''<text x="32" y="44" fill="{TEXT}" font-size="23" font-weight="700">$ project_focus</text>
+<text x="34" y="96" fill="{RED}" font-size="15">01</text><text x="76" y="96" fill="{TEXT}" font-size="18" font-weight="700">GrinchVault</text><text x="76" y="122" fill="{MUTED}" font-size="15">Windows desktop / Python</text>
+<text x="34" y="164" fill="{RED}" font-size="15">02</text><text x="76" y="164" fill="{TEXT}" font-size="18" font-weight="700">Independent tools</text><text x="76" y="190" fill="{MUTED}" font-size="15">TaobaoJP / RakutenJP / Video Studio</text>'''
+svg("project overview", 610, 220, body)
+
