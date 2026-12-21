@@ -8,7 +8,7 @@
 
 <br />
 
-<img src="assets/stack.svg" alt="Python, HTML, CSS, JavaScript, GitHub Actions, Git, PowerShell, and Windows" width="100%" />
+<img src="assets/technology-icons.svg" alt="White icons for Python, HTML, CSS, JavaScript, GitHub Actions, Git, PowerShell, and Windows" width="100%" />
 
 <br />
 

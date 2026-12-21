@@ -105,7 +105,7 @@ for i, label in enumerate(stack):
     else:
         icon = f'<path d="M{cx-24} {icon_y-1}l22-4v22h-22zM{cx+2} {icon_y-6}l22-4v27H{cx+2}zM{cx-24} {icon_y+21}h22v22l-22-4zM{cx+2} {icon_y+21}h22v27l-22-4z" fill="{TEXT}"/>'
     body += f'<rect x="{x}" y="62" width="132" height="137" rx="13" fill="{PANEL}" stroke="{BORDER}"/>{icon}<text x="{cx}" y="166" text-anchor="middle" fill="{TEXT}" font-size="14">{escape(label)}</text>'
-svg("stack.svg", "Tools and technologies", 1240, 225, body)
+svg("technology-icons.svg", "Tools and technologies", 1240, 225, body)
 
 
 # Product status panel: factual current version and three independently distributed tools.
